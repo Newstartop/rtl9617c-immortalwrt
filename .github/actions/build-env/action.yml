@@ -77,6 +77,13 @@ runs:
         rustup target add aarch64-unknown-linux-musl
         CARGO_BIN_DIR="$(dirname "$(command -v cargo)")"
         echo "$CARGO_BIN_DIR" >> "$GITHUB_PATH"
+        # 固定使用 rustup 的 cargo/rustc（已装 aarch64-unknown-linux-musl std）。
+        # 否则 OpenWrt 缓存里的 staging_dir/host/bin/cargo（rust/host 产物）会被
+        # rtl9617c-pon-control 的 wildcard 优先选中，而它没有目标 std，
+        # 报 "can't find crate for `core`"（run 51883305190）。
+        echo "RTL9617C_CARGO=$CARGO_BIN_DIR/cargo" >> "$GITHUB_ENV"
+        echo "RTL9617C_RUSTUP=$(command -v rustup)" >> "$GITHUB_ENV"
+        echo "RTL9617C_USE_HOST_RUST=0" >> "$GITHUB_ENV"
         echo "✅ Rust 就绪: $(rustc --version) / $(cargo --version)"
         echo "✅ LLVM 就绪: $(clang --version | head -1)"
 
