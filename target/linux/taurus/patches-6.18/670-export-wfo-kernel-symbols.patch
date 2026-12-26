@@ -18,19 +18,21 @@ The module is GPL licensed, so export idle_cpu() as GPL-only. The skb helper
 is a plain core facility, export it unconditionally like the rest of
 skbuff.c.
 
+Rebased for Linux 6.18.68 (idle_cpu() now at kernel/sched/syscalls.c:191 and
+skb_attempt_defer_free() at net/core/skbuff.c:7444).
+
 Signed-off-by: TYFCA1 port <tyfca1@localhost>
 ---
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -203,7 +203,8 @@ int idle_cpu(int cpu)
- 		return 0;
- 
- 	return 1;
+@@ -191,6 +191,7 @@ int idle_cpu(int cpu)
+ {
+ 	return idle_rq(cpu_rq(cpu));
  }
 +EXPORT_SYMBOL_GPL(idle_cpu);
  
  /**
-  * available_idle_cpu - is a given CPU idle for enqueuing work.
+  * idle_task - return the idle task for a given CPU.
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
 @@ -7365,6 +7365,7 @@ void skb_attempt_defer_free(struct sk_buff *skb)
