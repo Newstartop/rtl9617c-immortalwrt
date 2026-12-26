@@ -205,13 +205,13 @@ jobs:
     - name: Checkout
       uses: actions/checkout@main
 
-    - name: 校验内核 6.18.68 与 Taurus 目标（本固件定制）
+    - name: 校验内核 6.18.71 与 Taurus 目标（本固件定制）
       run: |
-        grep -q '^LINUX_VERSION-6\.18 = \.68$' target/linux/generic/kernel-6.18
-        grep -q '^LINUX_KERNEL_HASH-6\.18\.68 = ' target/linux/generic/kernel-6.18
+        grep -q '^LINUX_VERSION-6\.18 = \.71$' target/linux/generic/kernel-6.18
+        grep -q '^LINUX_KERNEL_HASH-6\.18\.71 = ' target/linux/generic/kernel-6.18
         test -d target/linux/taurus
         echo "Kernel: $(grep '^LINUX_VERSION-6.18' target/linux/generic/kernel-6.18)"
-        echo "Kernel hash: $(grep '^LINUX_KERNEL_HASH-6.18.68' target/linux/generic/kernel-6.18)"
+        echo "Kernel hash: $(grep '^LINUX_KERNEL_HASH-6.18.71' target/linux/generic/kernel-6.18)"
         git log -1 --pretty='commit %h %s'
 
     - name: 环境自检
