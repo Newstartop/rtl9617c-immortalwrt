@@ -294,10 +294,10 @@ jobs:
         fi
         # 用本地 package/custom 覆盖 feeds 中滞后的 tailscale / ddns-go，
         # 从构建源头保证 ROM、.manifest 与 /lib/apk/db/installed 版本一致
-        if [ -d package/custom/tailscale ] && [ -d package/custom/ddns-go ]; then
-          cp -af package/custom/tailscale/. feeds/packages/net/tailscale/
-          cp -af package/custom/ddns-go/. feeds/packages/net/ddns-go/
-          grep -h '^PKG_VERSION:=' package/custom/tailscale/Makefile package/custom/ddns-go/Makefile
+        if [ -d overrides/tailscale ] && [ -d overrides/ddns-go ]; then
+          cp -af overrides/tailscale/. feeds/packages/net/tailscale/
+          cp -af overrides/ddns-go/. feeds/packages/net/ddns-go/
+          grep -h '^PKG_VERSION:=' overrides/tailscale/Makefile overrides/ddns-go/Makefile
         fi
 
     - name: Install feeds
