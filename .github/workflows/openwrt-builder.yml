@@ -71,7 +71,7 @@ on:
       openclash:
         description: '可选插件：OpenClash（自动切换 dnsmasq-full，首次编译较慢）'
         required: false
-        default: false
+        default: true
         type: boolean
       passwall2:
         description: '可选插件：PassWall 2（拉取 openwrt-passwall2 + passwall-packages）'
@@ -91,12 +91,12 @@ on:
       wireguard:
         description: '可选插件：WireGuard（wireguard-tools + luci-proto-wireguard）'
         required: false
-        default: false
+        default: true
         type: boolean
       extra_packages:
-        description: '额外编译的 package（空格或逗号分隔，如 luci-app-ttyd kmod-usb-storage；插件请优先用上面的勾选项）'
+        description: '额外编译的 package（空格或逗号分隔）'
         required: false
-        default: ''
+        default: 'adguardhome bash ddns-go libcap libgd libjpeg-turbo libpng libreadline libruby libsqlite3 libuv libwebp libwebsockets-full libyaml luci-app-adguardhome luci-app-ddns-go luci-app-nlbwmon luci-app-openclash luci-app-tailscale-community luci-app-ttyd luci-app-udpxy luci-app-vnstat2 luci-app-watchcat luci-i18n-adguardhome-zh-cn luci-i18n-ddns-go-zh-cn luci-i18n-nlbwmon-zh-cn luci-i18n-tailscale-community-zh-cn luci-i18n-ttyd-zh-cn luci-i18n-udpxy-zh-cn luci-i18n-vnstat2-zh-cn luci-i18n-watchcat-zh-cn luci-lib-chartjs luci-proto-wireguard nlbwmon px5g-standalone resolveip ruby ruby-bigdecimal ruby-date ruby-digest ruby-enc ruby-pstore ruby-psych ruby-stringio ruby-yaml tailscale ttyd unzip vnstat2 vnstati2 watchcat wireguard-tools'
         type: string
       rtl9617c_pon:
         description: '9617c 组件：PON 控制套件（rtl9617c-pon-control + luci-app-rtl9617c-pon）'
@@ -268,7 +268,7 @@ jobs:
 
     - name: Load custom feeds
       env:
-        ADD_OPENCLASH: ${{ github.event.inputs.openclash || 'false' }}
+        ADD_OPENCLASH: ${{ github.event.inputs.openclash || 'true' }}
         ADD_PASSWALL2: ${{ github.event.inputs.passwall2 || 'false' }}
         ADD_MOSDNS: ${{ github.event.inputs.mosdns || 'false' }}
         ADD_LUCKY: ${{ github.event.inputs.lucky || 'false' }}
@@ -363,12 +363,12 @@ jobs:
         OPT_RTL9617C_IPTV_V2: ${{ github.event.inputs.rtl9617c_iptv_v2 || 'true' }}
         OPT_RTL9617C_MULTIWAN: ${{ github.event.inputs.rtl9617c_multiwan || 'false' }}
         OPT_RTL9617C_STATUS_TEMP: ${{ github.event.inputs.rtl9617c_status_temp || 'true' }}
-        OPT_OPENCLASH: ${{ github.event.inputs.openclash || 'false' }}
+        OPT_OPENCLASH: ${{ github.event.inputs.openclash || 'true' }}
         OPT_PASSWALL2: ${{ github.event.inputs.passwall2 || 'false' }}
         OPT_MOSDNS: ${{ github.event.inputs.mosdns || 'false' }}
         OPT_LUCKY: ${{ github.event.inputs.lucky || 'false' }}
-        OPT_WIREGUARD: ${{ github.event.inputs.wireguard || 'false' }}
-        EXTRA_PACKAGES: ${{ github.event.inputs.extra_packages || '' }}
+        OPT_WIREGUARD: ${{ github.event.inputs.wireguard || 'true' }}
+        EXTRA_PACKAGES: ${{ github.event.inputs.extra_packages || 'adguardhome bash ddns-go libcap libgd libjpeg-turbo libpng libreadline libruby libsqlite3 libuv libwebp libwebsockets-full libyaml luci-app-adguardhome luci-app-ddns-go luci-app-nlbwmon luci-app-openclash luci-app-tailscale-community luci-app-ttyd luci-app-udpxy luci-app-vnstat2 luci-app-watchcat luci-i18n-adguardhome-zh-cn luci-i18n-ddns-go-zh-cn luci-i18n-nlbwmon-zh-cn luci-i18n-tailscale-community-zh-cn luci-i18n-ttyd-zh-cn luci-i18n-udpxy-zh-cn luci-i18n-vnstat2-zh-cn luci-i18n-watchcat-zh-cn luci-lib-chartjs luci-proto-wireguard nlbwmon px5g-standalone resolveip ruby ruby-bigdecimal ruby-date ruby-digest ruby-enc ruby-pstore ruby-psych ruby-stringio ruby-yaml tailscale ttyd unzip vnstat2 vnstati2 watchcat wireguard-tools' }}
         OPTIONAL_PACKAGES_FILE: ${{ runner.temp }}/optional-packages.txt
       run: |
         cd openwrt
