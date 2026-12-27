@@ -16,6 +16,7 @@ if [ -f "$distfeeds" ]; then
 		-e 's|^\(https://.*/packages/[^/]*/fttr/packages\.adb\)$|# \1|' \
 		-e 's|^\(http://.*/packages/[^/]*/fttr_core/packages\.adb\)$|# \1|' \
 		-e 's|^\(https://.*/packages/[^/]*/fttr_core/packages\.adb\)$|# \1|' \
+		-e 's|^\([[:space:]]*https\?://.*packages\.adb\)$|# \1|' \
 		"$distfeeds"
 fi
 

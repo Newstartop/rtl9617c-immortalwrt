@@ -292,6 +292,13 @@ jobs:
         if [ -x feeds/rtl9617c/apply-luci-patches.sh ]; then
           ./feeds/rtl9617c/apply-luci-patches.sh || true
         fi
+        # 用本地 package/custom 覆盖 feeds 中滞后的 tailscale / ddns-go，
+        # 从构建源头保证 ROM、.manifest 与 /lib/apk/db/installed 版本一致
+        if [ -d package/custom/tailscale ] && [ -d package/custom/ddns-go ]; then
+          cp -af package/custom/tailscale/. feeds/packages/net/tailscale/
+          cp -af package/custom/ddns-go/. feeds/packages/net/ddns-go/
+          grep -h '^PKG_VERSION:=' package/custom/tailscale/Makefile package/custom/ddns-go/Makefile
+        fi
 
     - name: Install feeds
       run: |
