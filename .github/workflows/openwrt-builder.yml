@@ -1010,8 +1010,10 @@ jobs:
         gh release list --limit 100
         # 落文件再 while read：管道会进子 shell；且 `[ -z "$x" ] && continue`
         # 在 bash -e 下整条返回 1 会直接杀脚本，必须写成 if。
-        gh release list --limit 100 --json tagName,createdAt \
-          --jq 'sort_by(.createdAt) | reverse | .[3:] | .[].tagName' > /tmp/old-tags.txt
+        # 注意：多个 release 的 createdAt 可能完全相同（API 返回草稿创建时间），
+        # 按 createdAt 排序不稳定，会把刚发布的版本误删；tag 名含时间戳，按 tagName 倒序最可靠。
+        gh release list --limit 100 --json tagName \
+          --jq 'sort_by(.tagName) | reverse | .[3:] | .[].tagName' > /tmp/old-tags.txt
         while IFS= read -r tag; do
           if [ -z "$tag" ]; then
             continue
